@@ -58,7 +58,7 @@ The engineering approach should reflect experience with distributed systems, clo
 Codex Agent:        OpenAI Codex
 Model:              GPT-6-Luna (reasoning high)
 Model provider:     azure
-Thread name:        Feature 1.0
-GitHub Branch:      feature/1.0
-codex resume 01a299e3-69a3-7da1-9e6e-82dd3c1b598c
+Thread name:        Release 1.0
+GitHub Branch:      release/1.0
+codex resume 01a29a23-6aba-7272-916f-83b212835349
 -->
