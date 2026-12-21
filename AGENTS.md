@@ -53,3 +53,12 @@ The engineering approach should reflect experience with distributed systems, clo
 - Do not start the app, run app code, build, or test unless the user explicitly asks.
 - Do not commit changes unless the user explicitly asks.
 - Update `README.md` when the documented stack, setup, or project structure changes.
+
+<!--
+Codex Agent:        OpenAI Codex
+Model:              GPT-6-Luna (reasoning high)
+Model provider:     azure
+Thread name:        Feature 1.0
+GitHub Branch:      feature/1.0
+codex resume 01a299e3-69a3-7da1-9e6e-82dd3c1b598c
+-->

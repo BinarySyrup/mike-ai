@@ -89,7 +89,7 @@ Authentication logs include submitted access codes, so restrict log access. Logi
 
 ## Google Analytics
 
-Google Analytics is optional. Set `VITE_GA_MEASUREMENT_ID` in `web/.env.local` for local frontend builds or in the frontend deployment build environment. The value is public and embedded in the frontend bundle; do not put secrets in `VITE_*` variables. Analytics stays disabled when the variable is empty or invalid. When configured, the app sends a generic page view for `/`; it does not send chat messages or access codes.
+Google Analytics is optional. Set `VITE_GA_MEASUREMENT_ID` in `web/.env.local` for local frontend builds. For the Azure Static Web Apps GitHub Actions deployment, add it as a repository Actions secret named `VITE_GA_MEASUREMENT_ID`; the workflow passes it into the frontend build. Vite embeds the measurement ID in the public frontend bundle, so storing it as a secret does not keep it confidential. Analytics stays disabled when the value is empty or invalid. When configured, the app sends a generic page view for `/`; it does not send chat messages or access codes.
 
 Optional profile links are configured with `VITE_LINKEDIN_URL`, `VITE_GITHUB_URL`, and `VITE_CONTACT_URL` in `web/.env.local` or the frontend deployment build environment. LinkedIn defaults to `https://www.linkedin.com/in/mcarroll12/`, GitHub defaults to `https://github.com/BinarySyrup`, and contact defaults to `mailto:mike@binarysyrup.com`. These values are public and embedded in the frontend bundle. LinkedIn and GitHub links must use HTTPS; contact accepts an HTTPS URL or a `mailto:` address. Empty or invalid links are hidden.
 
