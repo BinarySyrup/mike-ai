@@ -11,7 +11,9 @@ A personal AI assistant that answers questions about Mike's professional experie
 
 Azure Static Web Apps serves the frontend and routes same-origin `/api` requests to the Functions API. When the page opens, the frontend checks for a valid session. If the visitor is signed out, they can submit an access code; the API checks it against `ACCESS_CODES` and, when accepted, returns a signed, HTTP-only session cookie that expires after 12 hours. The frontend sends that cookie with API requests, and logout clears it.
 
-The AI agent is hosted in Azure AI Foundry as a separately configured service. Learn more about [Azure AI Foundry Agent Service](https://azure.microsoft.com/en-us/products/ai-foundry/agent-service). The API uses the Foundry project endpoint and configured agent name and version to reach it, authenticating with server-side Microsoft Entra client credentials. For chat, the browser sends the current conversation transcript to `POST /api/chat`. The API verifies the session and validates the message roles and request size, then sends the transcript to the hosted agent. It returns the agent's reply as JSON for the frontend to render. The transcript is held in frontend memory for the current page session; each chat request includes the conversation so far.
+The AI agent is hosted in Azure AI Foundry as a separately configured service. Learn more about [Azure AI Foundry Agent Service](https://azure.microsoft.com/en-us/products/ai-foundry/agent-service). The API uses the Foundry project endpoint and configured agent name and version to reach it, authenticating through a Microsoft Entra service principal account with server-side client credentials. For chat, the browser sends the current conversation transcript to `POST /api/chat`. The API verifies the session and validates the message roles and request size, then sends the transcript to the hosted agent. It returns the agent's reply as JSON for the frontend to render. The transcript is held in frontend memory for the current page session; each chat request includes the conversation so far.
+
+For Foundry project, agent, identity, and API settings, see [Azure AI Foundry agent setup](docs/azure-ai-foundry-agent-setup.md).
 
 ```mermaid
 flowchart TD
@@ -89,7 +91,7 @@ Authentication logs include submitted access codes, so restrict log access. Logi
 
 ## Google Analytics
 
-Google Analytics is optional. Set `VITE_GA_MEASUREMENT_ID` in `web/.env.local` for local frontend builds or in the frontend deployment build environment. The value is public and embedded in the frontend bundle; do not put secrets in `VITE_*` variables. Analytics stays disabled when the variable is empty or invalid. When configured, the app sends a generic page view for `/`; it does not send chat messages or access codes.
+Google Analytics is optional. Set `VITE_GA_MEASUREMENT_ID` in `web/.env.local` for local frontend builds. For the Azure Static Web Apps GitHub Actions deployment, add it as a repository Actions secret named `VITE_GA_MEASUREMENT_ID`; the workflow passes it into the frontend build. Vite embeds the measurement ID in the public frontend bundle, so storing it as a secret does not keep it confidential. Analytics stays disabled when the value is empty or invalid. When configured, the app sends a generic page view for `/`; it does not send chat messages or access codes.
 
 Optional profile links are configured with `VITE_LINKEDIN_URL`, `VITE_GITHUB_URL`, and `VITE_CONTACT_URL` in `web/.env.local` or the frontend deployment build environment. LinkedIn defaults to `https://www.linkedin.com/in/mcarroll12/`, GitHub defaults to `https://github.com/BinarySyrup`, and contact defaults to `mailto:mike@binarysyrup.com`. These values are public and embedded in the frontend bundle. LinkedIn and GitHub links must use HTTPS; contact accepts an HTTPS URL or a `mailto:` address. Empty or invalid links are hidden.
 

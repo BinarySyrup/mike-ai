@@ -46,6 +46,10 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
 
+function stripFileCitationMarkers(content: string): string {
+  return content.replace(/filecite[^]*/g, "");
+}
+
 function safeProfileUrl(value: string | undefined, allowMailto = false): string | undefined {
   if (!value?.trim()) return undefined;
 
@@ -218,7 +222,7 @@ export default function App() {
 
   async function handleCopy(message: ChatMessage) {
     try {
-      await navigator.clipboard.writeText(message.content);
+      await navigator.clipboard.writeText(stripFileCitationMarkers(message.content));
       setCopiedMessageId(message.id);
       window.setTimeout(() => setCopiedMessageId(""), 1800);
     } catch {
@@ -420,7 +424,7 @@ export default function App() {
                   <Box className={`message-body ${message.role}`}>
                     {message.role === "assistant" ? (
                       <Typography component="div" className="message-content assistant">
-                        <ReactMarkdown>{message.content}</ReactMarkdown>
+                        <ReactMarkdown>{stripFileCitationMarkers(message.content)}</ReactMarkdown>
                       </Typography>
                     ) : (
                       <Paper elevation={0} className="message-bubble user">
